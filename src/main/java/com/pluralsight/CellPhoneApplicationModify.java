@@ -6,6 +6,7 @@ public class CellPhoneApplicationModify {
     public static void main(String[] args) {
         // Create a new instance of CellPhone
         CellPhoneModify cellPhone1 = new CellPhoneModify();
+        CellPhoneModify cellPhone2 = new CellPhoneModify();
 
         // Create a scanner object to read user input
         Scanner scanner = new Scanner(System.in);
@@ -32,17 +33,27 @@ public class CellPhoneApplicationModify {
         String owner = scanner.nextLine();
         cellPhone1.setOwner(owner);
 
+        cellPhone2.setOwner("Dana");
+        cellPhone2.setPhoneNumber("201-837-1158");
+        cellPhone2.setModel("iphone");
+        cellPhone2.setCarrier("T-mobile");
+        cellPhone2.setSerialNumber(3231876);
+
+
+        display(cellPhone1);
+        display(cellPhone2);
+
+        cellPhone1.dial(cellPhone2.getPhoneNumber());
+
         // Close the scanner
         scanner.close();
-
-        // Display the properties of the phone using getters
-        System.out.println("\nCellPhone Details:");
-        System.out.println("Serial Number: " + cellPhone1.getSerialNumber());
-        System.out.println("Model: " + cellPhone1.getModel());
-        System.out.println("Carrier: " + cellPhone1.getCarrier());
-        System.out.println("Phone Number: " + cellPhone1.getPhoneNumber());
-        System.out.println("Owner: " + cellPhone1.getOwner());
     }
-
-
+    public static void display(CellPhoneModify phone){
+        System.out.println("\nCellPhone Details:");
+        System.out.println("Serial Number: " + phone.getSerialNumber());
+        System.out.println("Model: " + phone.getModel());
+        System.out.println("Carrier: " + phone.getCarrier());
+        System.out.println("Phone Number: " + phone.getPhoneNumber());
+        System.out.println("Owner: " + phone.getOwner() + "\n\n");
+    }
 }
