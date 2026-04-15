@@ -32,6 +32,7 @@ public class CellPhoneApplicationModify {
         System.out.print("Who is the owner of the phone? ");
         String owner = scanner.nextLine();
         cellPhone1.setOwner(owner);
+        //Copy the above of this comment and change cellPhone1 to cellPhone2.
 
         cellPhone2.setOwner("Dana");
         cellPhone2.setPhoneNumber("201-837-1158");
@@ -39,14 +40,14 @@ public class CellPhoneApplicationModify {
         cellPhone2.setCarrier("T-mobile");
         cellPhone2.setSerialNumber(3231876);
 
+        // Close the scanner
+        scanner.close();
 
         display(cellPhone1);
         display(cellPhone2);
 
         cellPhone1.dial(cellPhone2.getPhoneNumber());
-
-        // Close the scanner
-        scanner.close();
+        cellPhone2.dial(cellPhone1.getPhoneNumber());
     }
     public static void display(CellPhoneModify phone){
         System.out.println("\nCellPhone Details:");
